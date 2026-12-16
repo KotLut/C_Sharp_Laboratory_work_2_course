@@ -5,7 +5,7 @@ namespace LABA_6
     /// <summary>
     /// Представляет кота, имеющего имя и способного мяукать.
     /// </summary>
-    internal class Cat
+    internal class Cat : IMeowable
     {
         private string _name;
 

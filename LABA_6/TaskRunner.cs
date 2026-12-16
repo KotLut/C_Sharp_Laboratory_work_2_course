@@ -278,6 +278,106 @@ namespace LABA_6
             Console.Write("\n\t");
             ScreenUtils.PaintLine(" Хозяин: ", Color.TotalCyan);
             ScreenUtils.PaintLine($"\t- {reply}", Color.Cyan);
+
+
+
+            ScreenUtils.PaintHeader("\n\n\t---\n\n\t4.2. Интерфейс мяукающих объектов\n");
+
+            RobotCat robot1 = new RobotCat();
+            RobotCat robot2 = new RobotCat("КОТОБОТ-2077");
+
+            IMeowable[] meowingObjects =
+            {
+                barsik,
+                cat,
+                robot1,
+                robot2
+            };
+
+            ScreenUtils.PaintLine("\tУчастники кошачьего хора:\n", Color.Yellow);
+
+            foreach (IMeowable item in meowingObjects)
+            {
+                Console.WriteLine($"\t{item}");
+            }
+
+            ScreenUtils.PaintLine("\n\tКошачий хор начинает выступление!\n", Color.Green);
+
+            MeowAll(meowingObjects);
+
+            ScreenUtils.PaintLine("\n\tСпасибо за внимание!\n", Color.Green);
+
+
+
+            ScreenUtils.PaintHeader("\n\n\t---\n\n\t4.3. Подсчёт мяуканий\n");
+
+            IMeowable[] candidates =
+            {
+                barsik,
+                cat,
+                robot1
+            };
+
+            int choice;
+            int i;
+
+            Console.WriteLine("\tВыберите объект для наблюдения:\n");
+
+            for (i = 0; i < candidates.Length; i++)
+            {
+                Console.WriteLine($"\t{i + 1}) {candidates[i]}");
+            }
+
+            Console.WriteLine("\n\t0) Автоматический выбор");
+
+            ScreenUtils.Paint("\n\tВаш выбор >> ", Color.Cyan);
+            choice = validator.GetInt(0, candidates.Length);
+
+            if (choice == 0)
+            {
+                choice = random.Next(1, candidates.Length + 1);
+            }
+
+            ScreenUtils.PaintLine($"\n\tПод наблюдением: {candidates[choice - 1]}", Color.Yellow);
+
+            MeowCounter counter = new MeowCounter(candidates[choice - 1]);
+
+            candidates[choice - 1] = counter;
+
+            IMeowable[] participants =
+            {
+                candidates[0],
+                candidates[1],
+                candidates[2],
+                candidates[0],
+                candidates[1],
+                candidates[0],
+                candidates[2],
+                candidates[1],
+                candidates[0],
+                candidates[0]
+            };
+
+            ScreenUtils.PaintHeader("\n\tНачинаем наблюдение!\n");
+
+            MeowAll(participants);
+
+            Console.WriteLine();
+
+            ScreenUtils.Paint("\tРезультат наблюдения: ", Color.Cyan);
+            ScreenUtils.PaintLine(counter.ToString(), Color.Green);
+        }
+
+        /// <summary>
+        /// Вызывает мяуканье у каждого переданного объекта.
+        /// </summary>
+        /// <param name="objects">Массив объектов, способных мяукать.</param>
+        private static void MeowAll(IMeowable[] objects)
+        {
+            foreach (IMeowable item in objects)
+            {
+                item.meow();
+            }
         }
 
         /// <summary>
