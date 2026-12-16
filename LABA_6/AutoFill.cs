@@ -130,5 +130,25 @@ namespace LABA_6
 
             return string.Format(_ownerReplies[index], name);
         }
+
+        /// <summary>
+        /// Создаёт случайную ненулевую дробь.
+        /// </summary>
+        /// <param name="random">Генератор случайных чисел.</param>
+        /// <returns>Случайная дробь.</returns>
+        public static Fraction CreateRandomFraction(Random random)
+        {
+            int numerator;
+            int denominator;
+
+            do
+            {
+                numerator = random.Next(-10, 11);
+            } while (numerator == 0);
+
+            denominator = random.Next(1, 11);
+
+            return new Fraction(numerator, denominator);
+        }
     }
 }

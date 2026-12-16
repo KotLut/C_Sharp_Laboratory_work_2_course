@@ -381,11 +381,225 @@ namespace LABA_6
         }
 
         /// <summary>
-        /// Запускает демонстрацию операций с дробями.
+        /// Организует ввод дроби с клавиатуры.
+        /// </summary>
+        /// <param name="validator">Объект проверки вводимых данных.</param>
+        /// <param name="number">Порядковый номер дроби.</param>
+        /// <returns>Созданная дробь.</returns>
+        private static Fraction ReadFraction(InputValidator validator, int number)
+        {
+            int numerator;
+            int denominator;
+
+            ScreenUtils.PaintHeader($"\n\tДробь №{number}\n");
+
+            ScreenUtils.Paint("\tВведите числитель >> ", Color.Cyan);
+            numerator = validator.GetInt();
+
+            ScreenUtils.Paint("\tВведите знаменатель >> ", Color.Cyan);
+            denominator = validator.GetInt();
+
+            while (denominator == 0)
+            {
+                ScreenUtils.PrintError("\tЗнаменатель не может быть равен нулю :(");
+                ScreenUtils.Paint("\tПовторите ввод >> ", Color.Yellow);
+
+                denominator = validator.GetInt();
+            }
+
+            return new Fraction(numerator, denominator);
+        }
+
+        /// <summary>
+        /// Демонстрирует создание дробей и выполнение
+        /// арифметических операций с ними.
         /// </summary>
         public static void RunFractions()
         {
+            InputValidator validator = new InputValidator();
+            Random random = new Random();
+
+            Fraction f1;
+            Fraction f2;
+            Fraction f3;
+            Fraction result;
+            Fraction clone;
+            CachedFraction cachedFraction;
+            int i;
+
+            int mode;
+            int number = 2;
+
             ScreenUtils.PaintHeader("\n\tЗадание 5. Дроби");
+
+            ScreenUtils.PaintHeader("\n\t5.1. Арифметические операции\n");
+
+            ScreenUtils.Paint("\tРежим ввода (1 - вручную, 0 - автозаполнение) >> ", Color.Cyan);
+            mode = validator.GetInt(0, 1);
+
+            try
+            {
+                if (mode == 0)
+                {
+                    f1 = AutoFill.CreateRandomFraction(random);
+                    f2 = AutoFill.CreateRandomFraction(random);
+                    f3 = AutoFill.CreateRandomFraction(random);
+                }
+                else
+                {
+                    f1 = ReadFraction(validator, 1);
+                    f2 = ReadFraction(validator, 2);
+                    f3 = ReadFraction(validator, 3);
+                }
+
+                ScreenUtils.PaintHeader("\n\tИсходные дроби:\n");
+
+                Console.WriteLine($"\tf1 = {f1}");
+                Console.WriteLine($"\tf2 = {f2}");
+                Console.WriteLine($"\tf3 = {f3}");
+
+                ScreenUtils.PaintHeader("\n\tОперации с дробями:\n");
+
+                Console.WriteLine($"\t{f1} + {f2} = {f1 + f2}");
+                Console.WriteLine($"\t{f1} - {f2} = {f1 - f2}");
+                Console.WriteLine($"\t{f1} * {f2} = {f1 * f2}");
+
+                if (f2.Numerator != 0)
+                {
+                    Console.WriteLine($"\t{f1} / {f2} = {f1 / f2}");
+                }
+                else
+                {
+                    ScreenUtils.PrintError("\tДеление на ноль невозможно :(");
+                }
+
+                ScreenUtils.PaintHeader("\n\tОперации с целым числом:\n");
+
+                Console.WriteLine($"\t{f1} + {number} = {f1 + number}");
+                Console.WriteLine($"\t{f1} - {number} = {f1 - number}");
+                Console.WriteLine($"\t{f1} * {number} = {f1 * number}");
+                Console.WriteLine($"\t{f1} / {number} = {f1 / number}");
+
+                ScreenUtils.PaintHeader("\n\tВычисление выражения (f1 + f2) / f3 - 5:\n");
+
+                if (f3.Numerator != 0)
+                {
+                    result = (f1 + f2) / f3 - 5;
+
+                    ScreenUtils.PaintLine(
+                        $"\t({f1} + {f2}) / {f3} - 5 = {result}",
+                        Color.Green);
+                }
+                else
+                {
+                    ScreenUtils.PrintError("\tВычисление невозможно: третья дробь равна нулю :(");
+                }
+
+                ScreenUtils.PaintHeader("\n\n\t---\n\t5.2. Сравнение дробей\n");
+
+                Console.WriteLine($"\tПервая дробь: {f1}");
+                Console.WriteLine($"\tВторая дробь: {f2}");
+
+                if (f1.Equals(f2))
+                {
+                    ScreenUtils.PaintLine("\n\tДроби одинаковые!", Color.Green);
+                }
+                else
+                {
+                    ScreenUtils.PaintLine("\n\tДроби различаются!", Color.Yellow);
+                }
+
+                ScreenUtils.PaintHeader("\n\n\t---\n\t5.3. Клонирование дроби\n");
+
+                clone = (Fraction)f1.Clone();
+
+                Console.WriteLine($"\tОригинал: {f1}");
+                Console.WriteLine($"\tКлон: {clone}");
+
+                Console.WriteLine($"\tСовпадают по значению: {f1.Equals(clone)}");
+                Console.WriteLine($"\tОдин и тот же объект: {ReferenceEquals(f1, clone)}");
+
+                ScreenUtils.PaintHeader("\n\tИзменяем значение клона:\n");
+
+                if (f1.Numerator == 7 && f1.Denominator == 13)
+                {
+                    clone.SetFraction(5, 9);
+                }
+                else
+                {
+                    clone.SetFraction(7, 13);
+                }
+
+                Console.WriteLine($"\tОригинал: {f1}");
+                Console.WriteLine($"\tКлон: {clone}");
+
+                ScreenUtils.PaintLine("\n\tИсходная дробь осталась без изменений!", Color.Green);
+
+
+
+                ScreenUtils.PaintHeader("\n\n\t---\n\t5.4. Кэширование дробей\n");
+
+                cachedFraction = new CachedFraction(f1);
+
+                Console.WriteLine($"\tИсходная дробь: {cachedFraction}");
+                Console.WriteLine($"\tКэш заполнен: {cachedFraction.IsCached}");
+
+                ScreenUtils.PaintHeader("\n\tТри последовательных обращения:\n");
+
+                for (i = 1; i <= 3; i++)
+                {
+                    Console.WriteLine($"\tОбращение №{i}: {cachedFraction.GetValue()}");
+
+                    ScreenUtils.PaintLine(
+                        $"\tКоличество вычислений: {cachedFraction.CalculationCount}",
+                        Color.Green);
+                }
+
+                ScreenUtils.PaintHeader("\n\tИзменяем значение дроби:\n");
+
+                if (f1.Numerator == 3 && f1.Denominator == 4)
+                {
+                    cachedFraction.SetFraction(1, 2);
+                }
+                else
+                {
+                    cachedFraction.SetFraction(3, 4);
+                }
+
+                Console.WriteLine($"\tНовая дробь: {cachedFraction}");
+
+                ScreenUtils.PaintLine(
+                    $"\tКэш заполнен: {cachedFraction.IsCached}",
+                    Color.Yellow);
+
+                ScreenUtils.PaintHeader("\n\tПовторные обращения:\n");
+
+                for (i = 1; i <= 2; i++)
+                {
+                    Console.WriteLine($"\tОбращение №{i}: {cachedFraction.GetValue()}");
+
+                    ScreenUtils.PaintLine(
+                        $"\tКоличество вычислений: {cachedFraction.CalculationCount}",
+                        Color.Green);
+                }
+
+                ScreenUtils.PaintHeader("\n\tРезультат демонстрации:\n");
+
+                Console.WriteLine("\tКоличество обращений: 5");
+                Console.WriteLine($"\tКоличество вычислений: {cachedFraction.CalculationCount}");
+
+                ScreenUtils.PaintLine(
+                    $"\tПолучено из кэша: {5 - cachedFraction.CalculationCount}",
+                    Color.Green);
+            }
+            catch (DivideByZeroException exception)
+            {
+                ScreenUtils.PrintError($"\t{exception.Message}");
+            }
+            catch (OverflowException)
+            {
+                ScreenUtils.PrintError("\tРезультат выходит за пределы типа int :(");
+            }
         }
     }
 }
