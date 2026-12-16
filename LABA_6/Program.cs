@@ -31,7 +31,7 @@ namespace LABA_6
             menu.Add(4, TaskRunner.RunCats);
             menu.Add(5, TaskRunner.RunFractions);
 
-            int choice;
+            int choice = 0;
 
             do
             {

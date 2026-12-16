@@ -20,9 +20,9 @@ namespace LABA_6
 
             ScreenUtils.PaintHeader("\n\tЗадание 1. Калькулятор");
 
-            int a;
-            int b;
-            int mode;
+            int a = 0;
+            int b = 0;
+            int mode = 0;
 
             MathOperation addition = new MathOperation(Calculator.Add);
             MathOperation subtraction = new MathOperation(Calculator.Subtract);
@@ -77,11 +77,11 @@ namespace LABA_6
             InputValidator validator = new InputValidator();
             Random random = new Random();
 
-            string text;
-            List<int> numbers;
-            int count;
-            int number;
-            int i;
+            string text = "";
+            List<int> numbers = new List<int>();
+            int count = 0;
+            int number = 0;
+            int i = 0;
 
             ScreenUtils.PaintHeader("\n\tЗадание 2. Расширяющие методы");
 
@@ -117,8 +117,6 @@ namespace LABA_6
             }
             else
             {
-                numbers = new List<int>();
-
                 Console.WriteLine();
 
                 for (i = 0; i < count; i++)
@@ -159,11 +157,11 @@ namespace LABA_6
             InputValidator validator = new InputValidator();
             Random random = new Random();
 
-            string title;
-            string author;
-            int year;
-            int i;
-            Book book;
+            string title = "";
+            string author = "";
+            int year = 0;
+            int i = 0;
+            Book book = new Book();
 
             ScreenUtils.PaintHeader("\n\tЗадание 3. Анонимные типы");
 
@@ -223,12 +221,11 @@ namespace LABA_6
             InputValidator validator = new InputValidator();
             Random random = new Random();
 
-            string name;
-            int count;
-            string reply;
+            string name = "";
+            int count = 0;
+            string reply = "";
 
             Cat barsik = new Cat("Барсик");
-            Cat cat;
 
             ScreenUtils.PaintHeader("\n\tЗадание 4. Кот");
 
@@ -257,7 +254,7 @@ namespace LABA_6
                 count = validator.GetInt(1, 10);
             }
 
-            cat = new Cat(name);
+            Cat cat = new Cat(name);
 
             ScreenUtils.DrawCat(Color.Green, random);
 
@@ -313,8 +310,8 @@ namespace LABA_6
                 robot1
             };
 
-            int choice;
-            int i;
+            int choice = 0;
+            int i = 0;
 
             Console.WriteLine("\tВыберите объект для наблюдения:\n");
 
@@ -383,8 +380,8 @@ namespace LABA_6
         /// <returns>Созданная дробь.</returns>
         private static Fraction ReadFraction(InputValidator validator, int number)
         {
-            int numerator;
-            int denominator;
+            int numerator = 0;
+            int denominator = 1;
 
             ScreenUtils.PaintHeader($"\n\tДробь №{number}\n");
 
@@ -414,16 +411,12 @@ namespace LABA_6
             InputValidator validator = new InputValidator();
             Random random = new Random();
 
-            Fraction f1;
-            Fraction f2;
-            Fraction f3;
-            Fraction result;
-            Fraction clone;
-            CachedFraction cachedFraction;
-            int i;
-
-            int mode;
+            int i = 0;
+            int mode = 0;
             int number = 2;
+            Fraction f1 = new Fraction();
+            Fraction f2 = new Fraction();
+            Fraction f3 = new Fraction();
 
             ScreenUtils.PaintHeader("\n\tЗадание 5. Дроби");
 
@@ -479,7 +472,7 @@ namespace LABA_6
 
                 if (f3.Numerator != 0)
                 {
-                    result = (f1 + f2) / f3 - 5;
+                    Fraction result = (f1 + f2) / f3 - 5;
 
                     ScreenUtils.PaintLine(
                         $"\t({f1} + {f2}) / {f3} - 5 = {result}",
@@ -506,7 +499,7 @@ namespace LABA_6
 
                 ScreenUtils.PaintHeader("\n\n\t---\n\t5.3. Клонирование дроби\n");
 
-                clone = (Fraction)f1.Clone();
+                Fraction clone = (Fraction)f1.Clone();
 
                 Console.WriteLine($"\tОригинал: {f1}");
                 Console.WriteLine($"\tКлон: {clone}");
@@ -534,7 +527,7 @@ namespace LABA_6
 
                 ScreenUtils.PaintHeader("\n\n\t---\n\t5.4. Кэширование дробей\n");
 
-                cachedFraction = new CachedFraction(f1);
+                CachedFraction cachedFraction = new CachedFraction(f1);
 
                 Console.WriteLine($"\tИсходная дробь: {cachedFraction}");
                 Console.WriteLine($"\tКэш заполнен: {cachedFraction.IsCached}");

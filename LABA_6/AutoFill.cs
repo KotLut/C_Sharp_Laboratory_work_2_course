@@ -96,7 +96,7 @@ namespace LABA_6
             List<int> numbers = new List<int>();
 
             int count = random.Next(3, 11);
-            int i;
+            int i = 0;
 
             for (i = 0; i < count; i++)
             {
@@ -138,8 +138,8 @@ namespace LABA_6
         /// <returns>Случайная дробь.</returns>
         public static Fraction CreateRandomFraction(Random random)
         {
-            int numerator;
-            int denominator;
+            int numerator = 0;
+            int denominator = 1;
 
             do
             {

@@ -67,7 +67,7 @@ namespace LABA_6
         public string GetMeowText(int count)
         {
             string text = "мяу";
-            int i;
+            int i = 0;
 
             for (i = 1; i < count; i++)
             {

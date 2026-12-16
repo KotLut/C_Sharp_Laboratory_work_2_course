@@ -92,8 +92,8 @@ namespace LABA_6
         /// <param name="random">Генератор случайных чисел.</param>
         public static void DrawCat(string color, Random random)
         {
-            int number;
-            string picture;
+            int number = 0;
+            string picture = "";
 
             do
             {
@@ -187,8 +187,8 @@ namespace LABA_6
         /// <param name="name">Название изображения.</param>
         public static void DrawPicture(string name)
         {
-            string color;
-            string picture;
+            string color = "";
+            string picture = "";
 
             switch (name)
             {
@@ -273,7 +273,7 @@ namespace LABA_6
         /// <returns>Введённое целое число.</returns>
         public int GetInt()
         {
-            string input;
+            string input = "";
             while (true)
             {
                 input = Console.ReadLine();
