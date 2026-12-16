@@ -28,6 +28,8 @@ namespace LABA_6
 
     public static class ScreenUtils
     {
+        private static int _lastCat = 0;
+
         public static void Initialize()
         {
             Console.OutputEncoding = Encoding.UTF8;
@@ -51,6 +53,103 @@ namespace LABA_6
         public static void PrintError(string message)
         {
             PaintLine(message, Color.Red);
+        }
+
+        /// <summary>
+        /// Выводит случайное изображение кота указанным цветом.
+        /// Исключает повторение предыдущего изображения.
+        /// </summary>
+        /// <param name="color">Цвет изображения.</param>
+        /// <param name="random">Генератор случайных чисел.</param>
+        public static void DrawCat(string color, Random random)
+        {
+            int number;
+            string picture;
+
+            do
+            {
+                number = random.Next(1, 6);
+            } while (number == _lastCat);
+
+            _lastCat = number;
+
+            switch (number)
+            {
+                case 1:
+                    picture = """
+
+                       |\__/,|   (`\
+                       |o o  |__ _)
+                     _.( T   )  `  /
+                    ((_ `^--' /_<  \
+                    `` `-'(((/  (((/
+
+                """;
+                    break;
+
+                case 2:
+                    picture = """
+
+                       |\---/|
+                       | ,_, |
+                        \_`_/-..----.
+                     ___/ `   ' ,""+ \
+                    (__...'   __\    |`.___.';
+                      (_,...'(_,.`__)/'.....+
+
+                """;
+                    break;
+
+                case 3:
+                    picture = """
+
+                     .       .
+                     |\_---_/|
+                    /   o_o   \
+                    |    U    |
+                    \  ._I_.  /
+                     `-_____-'
+
+                """;
+                    break;
+
+                case 4:
+                    picture = """
+
+                        /\_____/\
+                       /  o   o  \
+                      ( ==  ^  == )
+                       )         (
+                      (           )
+                     ( (  )   (  ) )
+                    (__(__)___(__)__)
+
+                """;
+                    break;
+
+                case 5:
+                    picture = """
+
+                      ,_     _,
+                      |\\___//|
+                      |=6   6=|
+                      \=._Y_.=/
+                       )  `  (    ,
+                      /       \  ((
+                      |       |   ))
+                     /| |   | |\_//
+                     \| |._.| |/-`
+                      '"'   '"'
+
+                """;
+                    break;
+
+                default:
+                    PrintError("\tКотик убежал :(");
+                    return;
+            }
+
+            PaintLine(picture, color);
         }
 
         public static void DrawPicture(string name)
