@@ -21,15 +21,6 @@ namespace LABA_6
         }
 
         /// <summary>
-        /// Вычисляет вещественное значение дроби.
-        /// </summary>
-        /// <returns>Результат деления числителя на знаменатель.</returns>
-        public double GetValue()
-        {
-            return (double)_numerator / _denominator;
-        }
-
-        /// <summary>
         /// Создаёт дробь с указанными числителем и знаменателем.
         /// </summary>
         /// <param name="numerator">Числитель.</param>
@@ -69,6 +60,15 @@ namespace LABA_6
             {
                 return _denominator;
             }
+        }
+
+        /// <summary>
+        /// Вычисляет вещественное значение дроби.
+        /// </summary>
+        /// <returns>Результат деления числителя на знаменатель.</returns>
+        public double GetValue()
+        {
+            return (double)_numerator / _denominator;
         }
 
         /// <summary>

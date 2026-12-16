@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
 
 
 namespace LABA_6
@@ -69,10 +68,6 @@ namespace LABA_6
             }
         }
 
-        /// <summary>
-        /// Демонстрирует работу расширяющих методов для строки
-        /// и списка целых чисел.
-        /// </summary>
         /// <summary>
         /// Демонстрирует работу расширяющих методов для строки
         /// и списка целых чисел.

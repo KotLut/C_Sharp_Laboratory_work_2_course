@@ -3,6 +3,10 @@ using System.Text;
 
 namespace LABA_6
 {
+    /// <summary>
+    /// Содержит цветовые коды для оформления текста
+    /// и фона консольного приложения.
+    /// </summary>
     public static class Color
     {
         public const string Reset = "\u001b[0m";
@@ -26,30 +30,55 @@ namespace LABA_6
         public const string TotalWhite = "\u001b[0;30;47m";
     }
 
+    /// <summary>
+    /// Содержит методы оформления консольного интерфейса
+    /// и вывода графических элементов.
+    /// </summary>
     public static class ScreenUtils
     {
         private static int _lastCat = 0;
 
+        /// <summary>
+        /// Устанавливает кодировку UTF-8 для вывода в консоль.
+        /// </summary>
         public static void Initialize()
         {
             Console.OutputEncoding = Encoding.UTF8;
         }
 
+        /// <summary>
+        /// Выводит цветной текст без перехода на новую строку.
+        /// </summary>
+        /// <param name="text">Выводимый текст.</param>
+        /// <param name="color">Цвет текста или фона.</param>
         public static void Paint(string text, string color)
         {
             Console.Write(color + text + Color.Reset);
         }
 
+        /// <summary>
+        /// Выводит цветной текст с переходом на новую строку.
+        /// </summary>
+        /// <param name="text">Выводимый текст.</param>
+        /// <param name="color">Цвет текста или фона.</param>
         public static void PaintLine(string text, string color)
         {
             Console.WriteLine(color + text + Color.Reset);
         }
 
+        /// <summary>
+        /// Выводит заголовок раздела программы.
+        /// </summary>
+        /// <param name="text">Текст заголовка.</param>
         public static void PaintHeader(string text)
         {
             PaintLine(text, Color.Cyan);
         }
 
+        /// <summary>
+        /// Выводит сообщение об ошибке красным цветом.
+        /// </summary>
+        /// <param name="message">Текст сообщения об ошибке.</param>
         public static void PrintError(string message)
         {
             PaintLine(message, Color.Red);
@@ -152,6 +181,10 @@ namespace LABA_6
             PaintLine(picture, color);
         }
 
+        /// <summary>
+        /// Выводит ASCII-изображение по указанному названию.
+        /// </summary>
+        /// <param name="name">Название изображения.</param>
         public static void DrawPicture(string name)
         {
             string color;
@@ -209,8 +242,16 @@ namespace LABA_6
         }
     }
 
+    /// <summary>
+    /// Содержит вспомогательные методы управления программой.
+    /// </summary>
     public class Utils
     {
+
+        /// <summary>
+        /// Приостанавливает выполнение программы до ввода
+        /// пользователем строки.
+        /// </summary>
         public void WaitForContinue()
         {
             ScreenUtils.Paint("\n\tВведите что-нибудь для продолжения >> ", Color.Gray);
@@ -218,8 +259,18 @@ namespace LABA_6
         }
     }
 
+
+    /// <summary>
+    /// Организует ввод данных с клавиатуры и проверку
+    /// корректности введённых значений.
+    /// </summary>
     public class InputValidator
     {
+
+        /// <summary>
+        /// Организует ввод целого числа с проверкой корректности.
+        /// </summary>
+        /// <returns>Введённое целое число.</returns>
         public int GetInt()
         {
             string input;
@@ -244,6 +295,10 @@ namespace LABA_6
             }
         }
 
+        /// <summary>
+        /// Организует ввод целого числа с проверкой корректности.
+        /// </summary>
+        /// <returns>Введённое целое число.</returns>
         public int GetInt(int min, int max)
         {
             int result = GetInt();
@@ -259,11 +314,16 @@ namespace LABA_6
             return result;
         }
 
+        /// <summary>
+        /// Организует ввод целого числа типа long.
+        /// </summary>
+        /// <returns>Введённое целое число.</returns>
         public long GetLong()
         {
+            string input = "";
             while (true)
             {
-                string input = Console.ReadLine();
+                input = Console.ReadLine();
 
                 try
                 {
@@ -282,11 +342,16 @@ namespace LABA_6
             }
         }
 
+        /// <summary>
+        /// Организует ввод вещественного числа одинарной точности.
+        /// </summary>
+        /// <returns>Введённое вещественное число.</returns>
         public float GetFloat()
         {
+            string input = "";
             while (true)
             {
-                string input = Console.ReadLine();
+                input = Console.ReadLine();
                 input = input.Replace('.', ',');
 
                 try
@@ -306,11 +371,16 @@ namespace LABA_6
             }
         }
 
+        /// <summary>
+        /// Организует ввод вещественного числа двойной точности.
+        /// </summary>
+        /// <returns>Введённое вещественное число.</returns>
         public double GetDouble()
         {
+            string input = "";
             while (true)
             {
-                string input = Console.ReadLine();
+                input = Console.ReadLine();
                 input = input.Replace('.', ',');
 
                 try
@@ -329,11 +399,18 @@ namespace LABA_6
                 }
             }
         }
+
+        /// <summary>
+        /// Организует ввод одного символа с клавиатуры.
+        /// </summary>
+        /// <returns>Введённый символ.</returns>
         public char GetChar()
         {
+            string input = "";
+
             while (true)
             {
-                string input = Console.ReadLine();
+                input = Console.ReadLine();
 
                 if (input.Length == 1)
                 {
@@ -345,6 +422,11 @@ namespace LABA_6
             }
         }
 
+        /// <summary>
+        /// Организует ввод непустой строки с удалением
+        /// начальных и конечных пробелов.
+        /// </summary>
+        /// <returns>Проверенная строка.</returns>
         public string GetString()
         {
             string input = Console.ReadLine();

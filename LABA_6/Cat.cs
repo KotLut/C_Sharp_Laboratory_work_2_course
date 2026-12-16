@@ -83,7 +83,7 @@ namespace LABA_6
         /// <returns>Название сущности и имя кота.</returns>
         public override string ToString()
         {
-            return $"Кот: {_name}";
+            return $"кот: {_name}";
         }
     }
 }
